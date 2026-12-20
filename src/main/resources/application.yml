@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: merchant-advance
+  datasource:
+    url: jdbc:postgresql://localhost:5432/advances
+    username: advances
+    password: advances
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        isolation.level: read_committed
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+    listener:
+      ack-mode: record
+
+advance:
+  sales-topic: card.sales-settled
+  events-topic: advance.events
+  outbox-poll-ms: 1000
+  consumers: 3
+  pricing:
+    max-sales-multiple: 1.0
+    max-advance: 20000000
+    factor-rate: 1.12
+    target-days: 120
+    min-holdback: 0.05
+    max-holdback: 0.20
+    min-history-days: 90
